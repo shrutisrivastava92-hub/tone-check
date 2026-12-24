@@ -9,7 +9,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Did the AI say what you meant?",
-  description: "Check an AI-written draft against what you meant: added promises, softened noes, dropped points and padding. AI UX experiments by Shruti Srivastava.",
+  description: "Check an AI-written draft against what you meant: added promises, softened noes, dropped points and padding. An AI UX experiment by Shruti Srivastava.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -17,11 +17,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <nav className="wrap nav">
-          <Link href="/" className="brand">AI writing experiments</Link>
+          <Link href="/" className="brand">Intent check</Link>
           <span>
-            <Link href="/">Intent check</Link>
-            <Link href="/nudge">Send nudge</Link>
-            <Link href="/lab">Tone lab</Link>
             <a href="https://github.com/shrutisrivastava92-hub/tone-check">Code</a>
           </span>
         </nav>
