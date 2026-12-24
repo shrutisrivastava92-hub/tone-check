@@ -71,9 +71,13 @@ export default function ComposeNudge() {
 
   function pickRecipient(id: string) {
     const r = RECIPIENTS.find((x) => x.id === id)!;
+    // Only swap in the sample draft if you haven't written your own message.
+    const untouched = body === DRAFTS[to.id].body || !body.trim();
     setTo(r);
-    setSubject(DRAFTS[id].subject);
-    setBody(DRAFTS[id].body);
+    if (untouched) {
+      setSubject(DRAFTS[id].subject);
+      setBody(DRAFTS[id].body);
+    }
     reset();
   }
 
@@ -166,8 +170,15 @@ export default function ComposeNudge() {
             </div>
             <div className="tools">
               <button onClick={() => setPhase("compose")}>Undo send</button>
-              <button className="go" onClick={() => pickRecipient(to.id)}>
-                Start over
+              <button
+                className="go"
+                onClick={() => {
+                  setSubject("");
+                  setBody("");
+                  reset();
+                }}
+              >
+                Write another
               </button>
             </div>
           </div>
@@ -210,7 +221,7 @@ export default function ComposeNudge() {
                     <p className="why">{f.why}</p>
                     {!swapped.has(i) && f.swap && (
                       <button onClick={() => applySwap(i)}>
-                        {f.swap.trim().length <= 1 ? "Remove it" : `Try: ${f.swap.length > 60 ? f.swap.slice(0, 57) + "\u2026" : f.swap}`}
+                        {f.action ?? (f.swap.trim().length <= 1 ? "Remove it" : `Try: ${f.swap.length > 60 ? f.swap.slice(0, 57) + "\u2026" : f.swap}`)}
                       </button>
                     )}
                   </div>
@@ -265,7 +276,7 @@ export default function ComposeNudge() {
                   Close review
                 </button>
               )}
-              <span className="draft-hint">Draft for {to.relation}. Try another recipient to load a different message.</span>
+              <span className="draft-hint">Sample draft. Edit it, write your own, or pick another recipient.</span>
             </div>
           </>
         )}

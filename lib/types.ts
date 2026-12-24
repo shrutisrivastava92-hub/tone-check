@@ -9,6 +9,8 @@ export interface Flag {
   why: string;
   /** A gentler replacement, in the writer's voice. */
   swap: string;
+  /** Optional short button label, used when the swap alone would read oddly. */
+  action?: string;
 }
 
 export interface ToneRead {

@@ -34,7 +34,7 @@ export const PRINCIPLES: { title: string; body: string }[] = [
 export const LIMITS = { maxMessageChars: 2000 };
 
 export const NUDGE_PRINCIPLES: { title: string; body: string }[] = [
-  { title: "Interrupt rarely", body: "Most messages send with no interruption at all. By default it speaks up only when two or more phrases stand out or pressure is high." },
+  { title: "Interrupt rarely", body: "Most messages send with no interruption at all. By default it speaks up only for a strong phrase or several small ones." },
   { title: "Send anyway is one click", body: "The nudge never blocks. \u201cSend anyway\u201d sits right beside \u201cReview\u201d, with no extra confirmation and no guilt." },
   { title: "Lead with the reader", body: "The nudge names who's reading and how it might land for them, not what the writer did wrong." },
   { title: "Back off when ignored", body: "Send anyway twice to the same person and it offers to stop checking them. Your relationships, your call." },
