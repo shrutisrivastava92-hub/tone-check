@@ -1,28 +1,28 @@
-import ComposeNudge from "@/components/ComposeNudge";
-import { NUDGE_PRINCIPLES } from "@/lib/options";
+import IntentChecker from "@/components/IntentChecker";
+import { INTENT_PRINCIPLES } from "@/lib/intent/examples";
 
 export default function Home() {
   return (
     <>
       <header className="wrap hero">
-        <h1>Tone check, at the moment you hit Send</h1>
+        <h1>Did the AI say what you meant?</h1>
         <p>
-          Nobody opens a separate tool to check a message. So this lives where you write, stays out of the way, and speaks up
-          only when a message might land harder than you mean. Press Send to try it.
+          AI writes the email, and you hit Send. Before you do, check whether it promised something you didn&apos;t, softened a
+          no into a maybe, dropped your point, or tripled the length.
         </p>
       </header>
 
-      <ComposeNudge />
+      <IntentChecker />
 
       <section className="notes">
         <div className="wrap">
-          <h2>Designing the interruption</h2>
+          <h2>Your intent is the source of truth</h2>
           <p className="intro">
-            Interrupting someone on Send is expensive. Every nudge spends trust, so the design is mostly about when to stay
-            quiet.
+            AI writing tools optimize for polish. Polish isn&apos;t the risk. The risk is a message that reads beautifully and
+            commits you to something you never meant.
           </p>
           <div className="grid">
-            {NUDGE_PRINCIPLES.map((p) => (
+            {INTENT_PRINCIPLES.map((p) => (
               <div key={p.title}>
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>

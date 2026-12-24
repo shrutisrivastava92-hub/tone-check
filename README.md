@@ -1,16 +1,43 @@
-# Tone check: How will this land?
+# Did the AI say what you meant?
 
-An AI UX experiment in feedback design. A tone check that lives where you write, stays quiet, and speaks up at the moment you hit Send, only when a message might land harder than you mean.
+AI UX experiments in writing with AI, by Shruti Srivastava. Designed and built with Claude Code.
 
-Designed by Shruti Srivastava and built with Claude Code.
+**Live:** https://tone-check-liart.vercel.app
 
-## The pivot
+| Page | What it is |
+| --- | --- |
+| `/` **Intent check** | Paste what you meant and the AI's draft. See what it added, changed, dropped or padded, with one-click fixes. |
+| `/nudge` **Send nudge** | A tone check that speaks up at the moment you hit Send, only when a message might sting. |
+| `/lab` **Tone lab** | The tone engine on its own. |
 
-The first version was a standalone tool: paste a message, get a read. It worked, but it had a fatal flaw. **Nobody opens a separate tool before hitting Send.** Tone feedback is only useful at the moment of sending, in the place you're already writing.
+## Where this ended up, and why
 
-So the product moved to the moment that matters. The home page (`/`) is a send-time nudge inside a compose window. The original tool lives on as **the lab** (`/lab`), the engine shown on its own.
+The project started as a tone checker, then moved to the moment of sending. Then a harder question came up: **people increasingly don't write their emails at all. AI does.** Grammarly and AI writers already make text polished, so tone isn't the gap anymore.
 
-## Designing the interruption
+The real problem with AI-written messages is that they say things you didn't mean:
+- **Additions.** A deadline you never offered, an apology you didn't owe, a coffee you never suggested. This is the costliest error, because the reader acts on it.
+- **Changes.** A clear no softened into "we'll explore options".
+- **Drops.** The one point you cared about quietly disappears.
+- **Inflation.** Twenty words of intent become a hundred and twenty, and the reader pays for it.
+
+Nobody checks for this. So the intent check makes **your intent the source of truth**: you write a line about what you meant, and the draft is measured against it.
+
+### Design principles
+
+1. **Your intent leads.** Every check is measured against what you meant, not against an idea of a good email.
+2. **Additions are the risk.** Promises, deadlines and apologies you didn't make are flagged first, in pink.
+3. **Length is a cost.** The ratio of draft to intent is shown plainly.
+4. **Credit what it kept.** Points carried through are marked kept, so you trust the check when it does flag something.
+5. **Fix in one click, or keep it.** Every flag offers a fix and a way to keep the draft's wording, with undo.
+6. **Say when it's fine.** If the draft says what you meant, the page says so and gets out of the way.
+
+### Free by default
+
+The live site runs with no API key, so it costs nothing to host or use. A rule-based check (`lib/intent/offline.ts`) catches the common failures: commitments and apologies not in your intent, new dates or numbers, a "no" with no no left in it, missing points and padding. It says plainly that it can't read meaning. Add an `ANTHROPIC_API_KEY` and the same page switches to live Claude checks (`app/api/intent/route.ts`).
+
+## The send nudge (earlier experiment)
+
+### Designing the interruption
 
 Interrupting someone on Send is expensive. Every nudge spends trust, so most of the design is about when to stay quiet.
 
@@ -38,6 +65,8 @@ So the experiment flips the focus. **The model is a commodity. The feedback is t
 
 ## How it works
 
+- `components/IntentChecker.tsx`: the intent check interface.
+- `lib/intent/`: types, the prompt and parser for live checks, the offline check, and examples.
 - `components/ComposeNudge.tsx`: the send-time prototype, with compose window, nudge, review and back-off.
 - `components/ToneChecker.tsx`: the lab interface. It opens with a sample read so it's never empty.
 - `lib/trigger.ts`: the interrupt decision, kept small and readable on purpose.
