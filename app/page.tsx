@@ -1,28 +1,28 @@
-import ToneChecker from "@/components/ToneChecker";
-import { PRINCIPLES } from "@/lib/options";
+import ComposeNudge from "@/components/ComposeNudge";
+import { NUDGE_PRINCIPLES } from "@/lib/options";
 
 export default function Home() {
   return (
     <>
       <header className="wrap hero">
-        <h1>How will this land?</h1>
+        <h1>Tone check, at the moment you hit Send</h1>
         <p>
-          Paste a message before you send it. You&apos;ll see how it might feel to the reader, which phrases carry the most
-          weight, and gentle swaps you can take or leave.
+          Nobody opens a separate tool to check a message. So this lives where you write, stays out of the way, and speaks up
+          only when a message might land harder than you mean. Press Send to try it.
         </p>
       </header>
 
-      <ToneChecker />
+      <ComposeNudge />
 
       <section className="notes">
         <div className="wrap">
-          <h2>The feedback is the design</h2>
+          <h2>Designing the interruption</h2>
           <p className="intro">
-            The model doesn&apos;t matter much here. What matters is how feedback on something personal, like your own
-            words, is delivered so it helps instead of stinging.
+            Interrupting someone on Send is expensive. Every nudge spends trust, so the design is mostly about when to stay
+            quiet.
           </p>
           <div className="grid">
-            {PRINCIPLES.map((p) => (
+            {NUDGE_PRINCIPLES.map((p) => (
               <div key={p.title}>
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
@@ -31,11 +31,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <footer className="wrap">
-        An AI UX experiment by Shruti Srivastava, designed and built with Claude Code. Tone reads are guesses, and you know
-        the relationship better than any model does. Messages aren&apos;t stored.
-      </footer>
     </>
   );
 }
